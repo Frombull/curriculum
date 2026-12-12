@@ -105,6 +105,8 @@
     },
     "linkedinQRCodeAlt": "QR Code for LinkedIn",
     "linkedinQRCodeTitle": "Visit LinkedIn",
+    "linkedinQRCodeZoom": "Enlarge QR Code",
+    "linkedinQRCodeClose": "Close",
     "logoAlt": "logo"
   },
   "footer": {

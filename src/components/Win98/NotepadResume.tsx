@@ -542,7 +542,14 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
             {t('contactSection.downloadTitle')}
           </legend>
           <div className="space-y-2 text-center sm:text-left">
-            <p className="text-xs">{t('linkedinQRCodeTitle')}</p>
+            <a
+              href="https://linkedin.com/in/marcoditoro"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="win98-btn inline-block px-3 py-1.5 text-xs font-bold mr-2 sm:mr-0 sm:block sm:w-fit"
+            >
+              🔗 {t('linkedinQRCodeTitle')}
+            </a>
             <a
               href="/CV_Marco_Di_Toro.pdf"
               target="_blank"
@@ -552,24 +559,62 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
               📄 {t('contactSection.downloadButton')} (PDF)
             </a>
           </div>
-          <a
-            href="https://linkedin.com/in/marcoditoro"
-            target="_blank"
-            rel="noopener noreferrer"
-            title={t('linkedinQRCodeTitle')}
-            className="win98-inset p-1 bg-white shrink-0"
-          >
-            <Image
-              src="/qrcode/qr-code.svg"
-              alt={t('linkedinQRCodeAlt')}
-              width={111}
-              height={111}
-              className="w-[111px] h-[111px]"
-            />
-          </a>
+          <QrCodeZoom t={t} size={111} />
         </fieldset>
       </div>
     </div>
+  );
+}
+
+function QrCodeZoom({ t, size }: { t: TFunc; size: number }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+        title={t('linkedinQRCodeZoom')}
+        aria-label={t('linkedinQRCodeZoom')}
+        className="win98-inset p-1 bg-white shrink-0 cursor-zoom-in"
+      >
+        <Image
+          src="/qrcode/qr-code.svg"
+          alt={t('linkedinQRCodeAlt')}
+          width={size}
+          height={size}
+          style={{ width: size, height: size }}
+        />
+      </button>
+
+      {/* dialog nativo: Esc e foco de graça; o clique em qualquer ponto fecha */}
+      <dialog
+        ref={dialogRef}
+        onClick={() => dialogRef.current?.close()}
+        aria-label={t('linkedinQRCodeAlt')}
+        className="win98-outset m-auto p-1 backdrop:bg-black/60 cursor-zoom-out"
+      >
+        <div className="win98-titlebar flex items-center justify-between gap-2 px-1.5 py-1">
+          <span className="text-xs font-bold">LinkedIn</span>
+          <button
+            type="button"
+            aria-label={t('linkedinQRCodeClose')}
+            className="win98-btn w-5 h-5 flex items-center justify-center text-xs font-bold"
+          >
+            ✕
+          </button>
+        </div>
+        <div className="win98-inset bg-white p-3 mt-1">
+          <Image
+            src="/qrcode/qr-code.svg"
+            alt={t('linkedinQRCodeAlt')}
+            width={360}
+            height={360}
+            className="w-[min(360px,75vw,65vh)] h-auto"
+          />
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -580,14 +625,14 @@ function ExperienceList({ t }: { t: TFunc }) {
         <Fragment key={key}>
           {i > 0 && <hr className="border-[var(--win-border-dark)]" />}
           <div className="flex items-start gap-3">
-            <div className="win98-inset p-0.5 bg-white shrink-0 w-10 h-10 flex items-center justify-center">
+            <div className="win98-inset p-0.5 bg-white shrink-0 w-12 h-12 flex items-center justify-center">
               {logo ? (
                 <Image
                   src={logo}
                   alt={t(`${key}.company`)}
-                  width={36}
-                  height={36}
-                  className="w-9 h-9 object-contain"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 object-contain"
                 />
               ) : (
                 <span className="font-npp text-xs font-bold text-black">DEV</span>
@@ -617,13 +662,13 @@ function ProjectsList({ t, isPt }: { t: TFunc; isPt: boolean }) {
         <Fragment key={key}>
           {i > 0 && <hr className="border-[var(--win-border-dark)]" />}
           <div className="flex items-start gap-3">
-            <div className="win98-inset p-0.5 bg-white shrink-0 w-10 h-10 flex items-center justify-center">
+            <div className="win98-inset p-0.5 bg-white shrink-0 w-12 h-12 flex items-center justify-center">
               <Image
                 src={logo}
                 alt={t(`${key}.title`)}
-                width={36}
-                height={36}
-                className="w-9 h-9 object-contain"
+                width={40}
+                height={40}
+                className="w-10 h-10 object-contain"
               />
             </div>
             <div className="space-y-1 min-w-0 flex-1">
@@ -712,13 +757,13 @@ function CertificatesList({ t }: { t: TFunc }) {
           <Fragment key={cert}>
             {i > 0 && <hr className="border-[var(--win-border-dark)]" />}
             <div className="flex items-start gap-2.5">
-              <div className="win98-inset p-0.5 bg-white shrink-0">
+              <div className="win98-inset p-0.5 bg-white shrink-0 w-12 h-12 flex items-center justify-center">
                 <Image
                   src="/logos/MICROSOFT_LOGO.png"
                   alt="Microsoft"
-                  width={28}
-                  height={28}
-                  className="w-7 h-7 object-contain"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 object-contain"
                 />
               </div>
               <div className="min-w-0">
@@ -895,20 +940,7 @@ function ContactTabView({
         <legend className="px-1.5 font-bold text-xs uppercase">
           {t('linkedin')}
         </legend>
-        <a
-          href="https://linkedin.com/in/marcoditoro"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="win98-inset p-1.5 bg-white"
-        >
-          <Image
-            src="/qrcode/qr-code.svg"
-            alt={t('linkedinQRCodeAlt')}
-            width={148}
-            height={148}
-            className="w-[148px] h-[148px]"
-          />
-        </a>
+        <QrCodeZoom t={t} size={148} />
         <a
           href="https://linkedin.com/in/marcoditoro"
           target="_blank"
