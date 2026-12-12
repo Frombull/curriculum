@@ -12,7 +12,6 @@ const TEXT = {
     subtitle: 'Engenheiro de Software · Técnico em Telecomunicações',
     menu: ['Arquivo', 'Idioma', 'Tema'],
     start: 'Iniciar',
-    status: 'Currículo',
   },
   en: {
     file: 'curriculum.md',
@@ -20,16 +19,8 @@ const TEXT = {
     subtitle: 'Software Engineer · Telecommunications Technician',
     menu: ['File', 'Language', 'Theme'],
     start: 'Start',
-    status: 'Resume',
   },
 };
-
-const TABS = [
-  { name: 'curriculum.md', color: '#000080' },
-  { name: 'experience.md', color: '#008000' },
-  { name: 'projects.md', color: '#800080' },
-  { name: 'skills.md', color: '#cc6600' },
-];
 
 const TAGS = ['TypeScript', 'React', 'Node.js', '.NET', 'AWS'];
 
@@ -90,7 +81,7 @@ export async function GET(request: Request) {
                 fontWeight: 700,
               }}
             >
-              <div style={{ display: 'flex' }}>{`${text.file} - Marco Di Toro - Notepad++`}</div>
+              <div style={{ display: 'flex' }}>{`${text.file} - Marco Di Toro`}</div>
               <div style={{ display: 'flex', gap: 4, color: '#000000', fontSize: 20 }}>
                 {['_', '□', 'X'].map((label) => (
                   <div
@@ -116,25 +107,22 @@ export async function GET(request: Request) {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2, paddingLeft: 6 }}>
-              {TABS.map((tab, i) => (
-                <div
-                  key={tab.name}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    padding: i === 0 ? '8px 16px' : '5px 14px',
-                    backgroundColor: i === 0 ? '#ffffff' : FACE,
-                    borderTop: i === 0 ? '4px solid #ff9900' : '3px solid #ffffff',
-                    borderLeft: '3px solid #ffffff',
-                    borderRight: '3px solid #0a0a0a',
-                    fontWeight: i === 0 ? 700 : 400,
-                  }}
-                >
-                  <div style={{ display: 'flex', width: 14, height: 16, backgroundColor: tab.color }} />
-                  {tab.name}
-                </div>
-              ))}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 16px',
+                  backgroundColor: '#ffffff',
+                  borderTop: '4px solid #ff9900',
+                  borderLeft: '3px solid #ffffff',
+                  borderRight: '3px solid #0a0a0a',
+                  fontWeight: 700,
+                }}
+              >
+                <div style={{ display: 'flex', width: 14, height: 16, backgroundColor: '#000080' }} />
+                {text.file}
+              </div>
             </div>
 
             <div style={{ ...inset, display: 'flex', flexGrow: 1, backgroundColor: '#ffffff' }}>
@@ -188,9 +176,6 @@ export async function GET(request: Request) {
               ))}
             </div>
             {text.start}
-          </div>
-          <div style={{ ...inset, display: 'flex', flexGrow: 1, padding: '2px 12px' }}>
-            {`marcoditoro.com.br · ${text.status}`}
           </div>
         </div>
       </div>
