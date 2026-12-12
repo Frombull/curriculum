@@ -1,7 +1,23 @@
 @import "tailwindcss";
 @custom-variant dark (.dark &);
 
+/* Reserva para quem não tem Comic Sans (Linux, Android); só é baixada nesses casos */
+@font-face {
+  font-family: "Comic Sans Web";
+  src: url("./fonts/ComicSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Comic Sans Web";
+  src: url("./fonts/ComicSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
+  --font-comic: "Comic Sans MS", "Comic Sans", "Comic Sans Web", Tahoma, "MS Sans Serif", sans-serif;
   --background: #008080;
   --foreground: #000000;
   --win-bg: #c0c0c0;
@@ -46,7 +62,7 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Comic Sans MS", "Comic Sans", Tahoma, "MS Sans Serif", sans-serif;
+  font-family: var(--font-comic);
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -54,7 +70,7 @@ body {
 }
 
 .font-win98 {
-  font-family: "Comic Sans MS", "Comic Sans", Tahoma, "MS Sans Serif", sans-serif;
+  font-family: var(--font-comic);
 }
 
 .font-npp {
