@@ -11,7 +11,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { SmallFileIcon } from './Win98Icons';
+import { CodeIcon, SmallFileIcon } from './Win98Icons';
 import { Win98Desktop } from './Win98Desktop';
 import { Win98Window } from './Win98Window';
 
@@ -688,7 +688,7 @@ function ExperienceList({ t }: { t: TFunc }) {
                   )}
                 </>
               ) : (
-                <span className="font-npp text-xs font-bold text-black">DEV</span>
+                <CodeIcon className="w-10 h-10" />
               )}
             </div>
             <div className="space-y-1 min-w-0">

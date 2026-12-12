@@ -22,7 +22,7 @@
       "description": "Desenvolvimento de soluções para automação e monitoramento de pivôs centrais de irrigação. Atuo no front-end e back-end com Next.js, NestJS, TypeScript, PostgreSQL e Prisma, incluindo a integração de dispositivos via MQTT e APIs REST. Também trabalho com infraestrutura na AWS usando Terraform e Docker, além de CI/CD com GitHub Actions, em um time Scrum."
     },
     "experience1": {
-      "role": "Desenvolvedor de software full-stack",
+      "role": "Desenvolvedor Full-Stack",
       "company": "Wernher von Braun",
       "duration": "03/2025 - 11/2025",
       "description": "Desenvolvedor full-stack atuando com C#, ASP.NET Core e framework ABP. Desenvolvimento de APIs REST e features no front-end com Blazor/Blazorise, utilizando SQL Server para persistência. Experiência em ambiente Agile/Scrum com Git e code reviews semanais; uso de Docker, Postman e testes automatizados (Selenium)."

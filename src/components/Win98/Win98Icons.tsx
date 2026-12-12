@@ -62,6 +62,14 @@ export function GlobeShortcutIcon({ className = 'w-8 h-8' }: { className?: strin
   );
 }
 
+export function CodeIcon({ className = 'w-8 h-8' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <path d="M10 10l-6 6 6 6M22 10l6 6-6 6M19 8l-6 16" fill="none" stroke="#000080" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
 export function SmallFileIcon({ color = '#000080', ...props }: { color?: string } & SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" shapeRendering="crispEdges" aria-hidden="true" {...props}>
