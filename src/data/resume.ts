@@ -1,6 +1,7 @@
 export type ExperienceItem = {
   key: 'experience4' | 'experience1' | 'experience3' | 'experience2';
   logo?: string;
+  logoDark?: string;
 };
 
 export type ProjectItem = {
@@ -10,16 +11,17 @@ export type ProjectItem = {
   demoUrl?: string;
 };
 
-export type SkillCategory = 'frontend' | 'backend' | 'qa' | 'devops' | 'default';
-
 export type SkillGroup = {
   key: 'frontend' | 'backend' | 'qaAndTesting' | 'devopsAndCloud' | 'designPatterns';
-  dotColor: string;
-  items: { label?: string; translationKey?: string; category: SkillCategory }[];
+  items: { label?: string; translationKey?: string }[];
 };
 
 export const EXPERIENCES: ExperienceItem[] = [
-  { key: 'experience4', logo: '/logos/SOIL_LOGO.webp' },
+  {
+    key: 'experience4',
+    logo: '/logos/SOIL_LOGO.webp',
+    logoDark: '/logos/SOIL_LOGO_DARK.webp',
+  },
   { key: 'experience1', logo: '/logos/VBL_LOGO_2.png' },
   { key: 'experience3' },
   { key: 'experience2', logo: '/logos/WG_LOGO.jpg' },
@@ -58,64 +60,59 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     key: 'frontend',
-    dotColor: 'bg-red-500',
     items: [
-      { label: 'Blazor', category: 'frontend' },
-      { label: 'React', category: 'frontend' },
-      { label: 'Next.js', category: 'frontend' },
-      { label: 'Tailwind CSS', category: 'frontend' },
-      { label: 'JavaScript', category: 'frontend' },
-      { label: 'TypeScript', category: 'frontend' },
+      { label: 'Blazor' },
+      { label: 'React' },
+      { label: 'Next.js' },
+      { label: 'Tailwind CSS' },
+      { label: 'JavaScript' },
+      { label: 'TypeScript' },
     ],
   },
   {
     key: 'backend',
-    dotColor: 'bg-green-500',
     items: [
-      { label: 'C#', category: 'backend' },
-      { label: 'NestJS', category: 'backend' },
-      { label: 'Node.js', category: 'backend' },
-      { label: 'PostgreSQL', category: 'backend' },
-      { label: 'Prisma', category: 'backend' },
-      { label: 'EF Core', category: 'backend' },
-      { label: 'RabbitMQ', category: 'backend' },
-      { label: 'ABP Framework', category: 'backend' },
-      { label: 'Python', category: 'backend' },
-      { label: 'SQL Server', category: 'backend' },
+      { label: 'C#' },
+      { label: 'NestJS' },
+      { label: 'Node.js' },
+      { label: 'PostgreSQL' },
+      { label: 'Prisma' },
+      { label: 'EF Core' },
+      { label: 'RabbitMQ' },
+      { label: 'ABP Framework' },
+      { label: 'Python' },
+      { label: 'SQL Server' },
     ],
   },
   {
     key: 'qaAndTesting',
-    dotColor: 'bg-blue-500',
     items: [
-      { translationKey: 'skills.unitTesting', category: 'qa' },
-      { label: 'Cypress', category: 'qa' },
-      { label: 'Postman', category: 'qa' },
-      { label: 'Selenium', category: 'qa' },
+      { translationKey: 'skills.unitTesting' },
+      { label: 'Cypress' },
+      { label: 'Postman' },
+      { label: 'Selenium' },
     ],
   },
   {
     key: 'devopsAndCloud',
-    dotColor: 'bg-purple-500',
     items: [
-      { label: 'AWS', category: 'devops' },
-      { label: 'Terraform', category: 'devops' },
-      { label: 'Docker', category: 'devops' },
-      { label: 'GitHub Actions', category: 'devops' },
-      { label: 'Azure', category: 'devops' },
+      { label: 'AWS' },
+      { label: 'Terraform' },
+      { label: 'Docker' },
+      { label: 'GitHub Actions' },
+      { label: 'Azure' },
     ],
   },
   {
     key: 'designPatterns',
-    dotColor: 'bg-gray-500',
     items: [
-      { label: 'DDD', category: 'default' },
-      { label: 'Clean Architecture', category: 'default' },
-      { label: 'MVC', category: 'default' },
-      { label: 'RESTful APIs', category: 'default' },
-      { label: 'MQTT', category: 'default' },
-      { label: 'Scrum/Kanban', category: 'default' },
-      { label: 'Git', category: 'default' },
+      { label: 'DDD' },
+      { label: 'Clean Architecture' },
+      { label: 'MVC' },
+      { label: 'RESTful APIs' },
+      { label: 'MQTT' },
+      { label: 'Scrum/Kanban' },
+      { label: 'Git' },
     ],
   },
 ];

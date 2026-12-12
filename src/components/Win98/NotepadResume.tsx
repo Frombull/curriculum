@@ -436,7 +436,8 @@ export function NotepadResume() {
               {/* Active Tab Document Content */}
               <div
                 ref={editorContentRef}
-                className="flex-1 p-3 sm:p-5 text-sm font-win98 space-y-5 min-w-0"
+                // self-start: esticado, mediria a altura da própria numeração e ela nunca encolheria
+                className="flex-1 self-start p-3 sm:p-5 text-sm font-win98 space-y-5 min-w-0"
               >
                 {activeTab === 'curriculum.md' && (
                   <FullCurriculumView t={t} isPt={isPt} />
@@ -660,19 +661,31 @@ function QrCodeZoom({ t, size }: { t: TFunc; size: number }) {
 function ExperienceList({ t }: { t: TFunc }) {
   return (
     <div className="space-y-3">
-      {EXPERIENCES.map(({ key, logo }, i) => (
+      {EXPERIENCES.map(({ key, logo, logoDark }, i) => (
         <Fragment key={key}>
           {i > 0 && <hr className="border-[var(--win-border-dark)]" />}
           <div className="flex items-start gap-3">
             <div className="win98-inset p-0.5 bg-white shrink-0 w-12 h-12 flex items-center justify-center">
               {logo ? (
-                <Image
-                  src={logo}
-                  alt={t(`${key}.company`)}
-                  width={40}
-                  height={40}
-                  className="w-10 h-10 object-contain"
-                />
+                <>
+                  <Image
+                    src={logo}
+                    alt={t(`${key}.company`)}
+                    width={40}
+                    height={40}
+                    className={`w-10 h-10 object-contain ${logoDark ? 'dark:hidden dark:print:block' : ''}`}
+                  />
+                  {/* no papel o fundo sai branco, então a impressão volta para o logo original */}
+                  {logoDark && (
+                    <Image
+                      src={logoDark}
+                      alt={t(`${key}.company`)}
+                      width={40}
+                      height={40}
+                      className="w-10 h-10 object-contain hidden dark:block dark:print:hidden"
+                    />
+                  )}
+                </>
               ) : (
                 <span className="font-npp text-xs font-bold text-black">DEV</span>
               )}

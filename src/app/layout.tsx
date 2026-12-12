@@ -1,3 +1,4 @@
+import { getLocale } from 'next-intl/server';
 import './globals.css';
 
 const themeInitScript = `(() => {
@@ -16,13 +17,15 @@ const themeInitScript = `(() => {
       root.style.backgroundColor = '#008080';
       root.style.color = '#000000';
     }
-    root.classList.add('theme-ready');
   } catch (_) {}
 })();`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // lang já certo no HTML do servidor; na troca de idioma quem atualiza é o Providers
+  const locale = await getLocale();
+
   return (
-    <html lang="pt" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

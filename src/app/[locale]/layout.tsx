@@ -3,6 +3,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Providers from '@/components/Providers';
+import { SITE_URL } from '@/data/site';
 import { routing } from '@/i18n/routing';
 
 export async function generateMetadata({
@@ -22,7 +23,7 @@ export async function generateMetadata({
     : 'Currículo profissional de Marco Di Toro.';
 
   return {
-    metadataBase: new URL('https://marcoditoro.com.br'),
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     keywords:
@@ -35,7 +36,7 @@ export async function generateMetadata({
       type: 'website',
       locale: isEn ? 'en_US' : 'pt_BR',
       alternateLocale: isEn ? 'pt_BR' : 'en_US',
-      url: `https://marcoditoro.com.br/${locale}`,
+      url: `${SITE_URL}/${locale}`,
       title: 'Marco Di Toro',
       description: ogDescription,
       siteName: 'Marco Di Toro',
@@ -55,10 +56,10 @@ export async function generateMetadata({
       images: ['/og'],
     },
     alternates: {
-      canonical: `https://marcoditoro.com.br/${locale}`,
+      canonical: `${SITE_URL}/${locale}`,
       languages: {
-        'pt-BR': 'https://marcoditoro.com.br/pt',
-        'en-US': 'https://marcoditoro.com.br/en',
+        'pt-BR': `${SITE_URL}/pt`,
+        'en-US': `${SITE_URL}/en`,
       },
     },
   };

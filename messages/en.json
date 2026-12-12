@@ -13,7 +13,6 @@
     "education": "Education",
     "certificates": "Certificates",
     "languages": "Languages",
-    "contact": "Contact",
     "linkedin": "LinkedIn",
     "experience4": {
       "role": "Full-Stack Developer",
@@ -81,14 +80,12 @@
       "title": "Foundational C# with Microsoft",
       "issuer": "Microsoft",
       "date": "February 2026",
-      "credentialId": "",
       "credentialUrl": "https://www.freecodecamp.org/certification/marcoditoro/foundational-c-sharp-with-microsoft"
     },
     "certificate2": {
       "title": "Microsoft Azure Fundamentals (AZ-900)",
       "issuer": "Microsoft",
       "date": "In progress",
-      "credentialId": "",
       "credentialUrl": ""
     },
     "languagesSection": {
@@ -100,27 +97,12 @@
       "subtitle": "Let's work together!",
       "description": "I am always open to new opportunities and interesting projects. Contact me through any of the channels below.",
       "downloadTitle": "View my resume",
-      "downloadDescription": "View a PDF version of my resume in your browser.",
       "downloadButton": "View CV"
     },
     "linkedinQRCodeAlt": "QR Code for LinkedIn",
     "linkedinQRCodeTitle": "Visit LinkedIn",
     "linkedinQRCodeZoom": "Enlarge QR Code",
-    "linkedinQRCodeClose": "Close",
-    "logoAlt": "logo"
-  },
-  "footer": {
-    "navigation": "Navigation",
-    "connect": "Connect",
-    "sourceCode": "Source Code",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfService": "Terms of Service",
-    "cookiesPolicy": "Cookies Policy",
-    "developedWith": "Developed with Next.js and Tailwind CSS.",
-    "about": "About",
-    "experience": "Experience",
-    "projects": "Projects",
-    "contact": "Contact"
+    "linkedinQRCodeClose": "Close"
   },
   "PrivacyPolicy": {
     "title": "Privacy Policy",
