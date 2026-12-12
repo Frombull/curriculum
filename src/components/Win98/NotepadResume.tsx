@@ -17,19 +17,19 @@ import { Win98Window } from './Win98Window';
 
 type TabId =
   | 'curriculum.md'
-  | 'experience.log'
-  | 'projects.cs'
-  | 'skills.json'
-  | 'education.txt'
-  | 'contact.bmp';
+  | 'experience.md'
+  | 'projects.md'
+  | 'skills.md'
+  | 'education.md'
+  | 'contact.md';
 
 const TABS: { id: TabId; color: string }[] = [
   { id: 'curriculum.md', color: '#000080' },
-  { id: 'experience.log', color: '#008000' },
-  { id: 'projects.cs', color: '#800080' },
-  { id: 'skills.json', color: '#cc6600' },
-  { id: 'education.txt', color: '#008080' },
-  { id: 'contact.bmp', color: '#cc0000' },
+  { id: 'experience.md', color: '#008000' },
+  { id: 'projects.md', color: '#800080' },
+  { id: 'skills.md', color: '#cc6600' },
+  { id: 'education.md', color: '#008080' },
+  { id: 'contact.md', color: '#cc0000' },
 ];
 
 type MenuKey = 'file' | 'language' | null;
@@ -224,7 +224,7 @@ export function NotepadResume() {
   return (
     <div
       className={`min-h-screen pb-6 pt-3 px-2 sm:px-4 md:px-6 pointer-events-none ${
-        isMaximized ? '' : 'lg:pl-48'
+        isMaximized ? '' : 'lg:pl-48 lg:pr-[clamp(1.5rem,100%-76rem,12rem)]'
       }`}
     >
       {/* Fixed Win98 Desktop with Snap-to-Grid Icons & Marquee Selection */}
@@ -403,23 +403,23 @@ export function NotepadResume() {
                   <FullCurriculumView t={t} isPt={isPt} />
                 )}
 
-                {activeTab === 'experience.log' && (
+                {activeTab === 'experience.md' && (
                   <ExperienceTabView t={t} />
                 )}
 
-                {activeTab === 'projects.cs' && (
+                {activeTab === 'projects.md' && (
                   <ProjectsTabView t={t} isPt={isPt} />
                 )}
 
-                {activeTab === 'skills.json' && (
+                {activeTab === 'skills.md' && (
                   <SkillsTabView t={t} />
                 )}
 
-                {activeTab === 'education.txt' && (
+                {activeTab === 'education.md' && (
                   <EducationTabView t={t} />
                 )}
 
-                {activeTab === 'contact.bmp' && (
+                {activeTab === 'contact.md' && (
                   <ContactTabView t={t} onCopyEmail={handleCopyEmail} isPt={isPt} />
                 )}
               </div>
@@ -453,7 +453,7 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
             {t('title')}
           </h1>
           <p className="text-xs sm:text-sm font-bold">{t('subtitle')}</p>
-          <p className="text-xs opacity-80 font-npp">{t('subtitle2')}</p>
+          <p className="text-xs font-npp">{t('subtitle2')}</p>
           <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 pt-1 text-xs">
             <a href="mailto:marcorrditoro@gmail.com" className="win98-link">
               marcorrditoro@gmail.com
@@ -530,7 +530,7 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
 
       {/* Languages & Contact / QR */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <fieldset id="languages" className="win98-fieldset space-y-2">
+        <fieldset id="languages" className="win98-fieldset flex flex-col justify-center">
           <legend className="px-1.5 font-bold text-xs uppercase tracking-wide">
             {t('languages')}
           </legend>
@@ -562,9 +562,9 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
             <Image
               src="/qrcode/qr-code.svg"
               alt={t('linkedinQRCodeAlt')}
-              width={88}
-              height={88}
-              className="w-[88px] h-[88px]"
+              width={111}
+              height={111}
+              className="w-[111px] h-[111px]"
             />
           </a>
         </fieldset>
@@ -596,11 +596,11 @@ function ExperienceList({ t }: { t: TFunc }) {
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <h3 className="font-bold text-sm">{t(`${key}.role`)}</h3>
-                <span className="font-npp text-xs opacity-75">
+                <span className="font-npp text-xs">
                   [{t(`${key}.duration`)}]
                 </span>
               </div>
-              <p className="text-xs font-bold opacity-85">{t(`${key}.company`)}</p>
+              <p className="text-xs font-bold">{t(`${key}.company`)}</p>
               <p className="text-xs leading-relaxed">{t(`${key}.description`)}</p>
             </div>
           </div>
@@ -673,7 +673,7 @@ function SkillsList({ t }: { t: TFunc }) {
               return (
                 <span
                   key={text}
-                  className="win98-inset-gray inline-flex items-center justify-center px-2 py-1 text-xs font-npp leading-none"
+                  className="inline-flex items-center justify-center border border-black bg-[#ffffe1] px-2 py-1 text-xs leading-none dark:border-[var(--win-border-light)] dark:bg-[var(--win-gutter)]"
                 >
                   {text}
                 </span>
@@ -695,7 +695,7 @@ function EducationList({ t }: { t: TFunc }) {
           <div>
             <h3 className="font-bold text-xs sm:text-sm">{t(`${edu}.degree`)}</h3>
             <p className="text-xs">{t(`${edu}.institution`)}</p>
-            <p className="font-npp text-[11px] opacity-75">{t(`${edu}.period`)}</p>
+            <p className="font-npp text-[11px]">{t(`${edu}.period`)}</p>
           </div>
         </Fragment>
       ))}
@@ -735,7 +735,7 @@ function CertificatesList({ t }: { t: TFunc }) {
                   <h3 className="font-bold text-xs sm:text-sm">{t(`${cert}.title`)}</h3>
                 )}
                 <p className="text-xs">{t(`${cert}.issuer`)}</p>
-                <p className="font-npp text-[11px] opacity-75">{t(`${cert}.date`)}</p>
+                <p className="font-npp text-[11px]">{t(`${cert}.date`)}</p>
               </div>
             </div>
           </Fragment>
@@ -747,24 +747,24 @@ function CertificatesList({ t }: { t: TFunc }) {
 
 function LanguagesList({ t }: { t: TFunc }) {
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2.5">
+    <div className="grid grid-cols-2 gap-3">
+      <div className="flex flex-col items-center gap-2 text-center">
         <Image
           src="/flags/flag_br.svg"
           alt="Brazil"
-          width={24}
-          height={18}
-          className="w-6 h-auto border border-black/30"
+          width={64}
+          height={48}
+          className="w-16 h-auto border border-black/30"
         />
         <span className="text-xs sm:text-sm">{t('languagesSection.pt')}</span>
       </div>
-      <div className="flex items-center gap-2.5">
+      <div className="flex flex-col items-center gap-2 text-center">
         <Image
           src="/flags/flag_us.svg"
           alt="United States"
-          width={24}
-          height={18}
-          className="w-6 h-auto border border-black/30"
+          width={64}
+          height={48}
+          className="w-16 h-auto border border-black/30"
         />
         <span className="text-xs sm:text-sm">{t('languagesSection.en')}</span>
       </div>
@@ -814,7 +814,7 @@ function SkillsTabView({ t }: { t: TFunc }) {
                 return (
                   <span
                     key={text}
-                    className="win98-inset-gray inline-flex items-center justify-center px-1.5 py-1 leading-none text-[#0000ff] dark:text-[#ce9178]"
+                    className="win98-inset-gray inline-flex items-center justify-center px-1.5 py-1 leading-none font-bold text-[#0000ff] dark:text-[#ce9178]"
                   >
                     &quot;{text}&quot;
                   </span>
@@ -904,9 +904,9 @@ function ContactTabView({
           <Image
             src="/qrcode/qr-code.svg"
             alt={t('linkedinQRCodeAlt')}
-            width={144}
-            height={144}
-            className="w-36 h-36"
+            width={148}
+            height={148}
+            className="w-[148px] h-[148px]"
           />
         </a>
         <a
