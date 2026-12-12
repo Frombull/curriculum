@@ -22,6 +22,8 @@ export async function generateMetadata({
     ? 'Professional resume of Marco Di Toro.'
     : 'Currículo profissional de Marco Di Toro.';
 
+  const ogImage = `/og?lang=${isEn ? 'en' : 'pt'}`;
+
   return {
     metadataBase: new URL(SITE_URL),
     title,
@@ -42,7 +44,7 @@ export async function generateMetadata({
       siteName: 'Marco Di Toro',
       images: [
         {
-          url: '/og',
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: 'Marco Di Toro',
@@ -53,7 +55,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: 'Marco Di Toro',
       description: ogDescription,
-      images: ['/og'],
+      images: [ogImage],
     },
     alternates: {
       canonical: `${SITE_URL}/${locale}`,
