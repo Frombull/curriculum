@@ -494,6 +494,7 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
           </h1>
           <p className="text-xs sm:text-sm font-bold">{t('subtitle')}</p>
           <p className="text-xs font-npp">{t('subtitle2')}</p>
+          <p className="text-xs">{t('citizenship')}</p>
           <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 pt-1 text-xs">
             <a href="mailto:marcorrditoro@gmail.com" className="win98-link">
               marcorrditoro@gmail.com
