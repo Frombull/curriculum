@@ -32,7 +32,7 @@ const TABS: { id: TabId; color: string }[] = [
   { id: 'contact.md', color: '#cc0000' },
 ];
 
-type MenuKey = 'file' | 'language' | null;
+type MenuKey = 'file' | 'language' | 'theme' | null;
 
 function playWin98ErrorSound() {
   try {
@@ -331,6 +331,45 @@ export function NotepadResume() {
                       className="w-full text-left px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
                     >
                       {!isPt ? '✓ ' : '   '}English (EN)
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Theme */}
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setOpenMenu(openMenu === 'theme' ? null : 'theme')}
+                  className={`px-2 py-0.5 cursor-pointer ${
+                    openMenu === 'theme'
+                      ? 'bg-[#000080] text-white'
+                      : 'hover:bg-[#000080] hover:text-white'
+                  }`}
+                >
+                  {isPt ? 'Tema' : 'Theme'}
+                </button>
+                {openMenu === 'theme' && (
+                  <div className="win98-outset absolute left-0 top-full mt-0.5 w-40 py-1 z-40 shadow-md">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        handleToggleTheme(false);
+                      }}
+                      className="w-full text-left px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                    >
+                      {!isDark ? '✓ ' : '   '}{isPt ? 'Claro' : 'Light'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenMenu(null);
+                        handleToggleTheme(true);
+                      }}
+                      className="w-full text-left px-3 py-1 hover:bg-[#000080] hover:text-white cursor-pointer"
+                    >
+                      {isDark ? '✓ ' : '   '}{isPt ? 'Escuro' : 'Dark'}
                     </button>
                   </div>
                 )}
