@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume - Marco Di Toro</title>
+<style>
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-400.ttf); font-weight: 400; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-400i.ttf); font-weight: 400; font-style: italic; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-600.ttf); font-weight: 600; }
+  @font-face { font-family: Poppins; src: url(fonts/Poppins-700.ttf); font-weight: 700; }
+  @font-face { font-family: 'Open Sans'; src: url(fonts/OpenSans-400.ttf); font-weight: 400; }
+  @font-face { font-family: 'Open Sans'; src: url(fonts/OpenSans-400i.ttf); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'Open Sans'; src: url(fonts/OpenSans-700.ttf); font-weight: 700; }
+  @font-face { font-family: Lato; src: url(fonts/Lato-400.ttf); }
+
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 210mm; height: 297mm; overflow: hidden; position: relative; padding: 8mm 8mm 0;
+         color: #3d3d3d; font-family: Poppins; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; }
+  ul { list-style: none; }
+
+  .blob { position: absolute; background: #b99d8b; }
+  .b1 { left: 15mm; top: 0; width: 10mm; height: 12.5mm; border-radius: 0 0 3mm 3mm; }
+  .b2 { left: 26.5mm; top: 0; width: 10mm; height: 4.5mm; border-radius: 0 0 3mm 3mm; }
+  .b3 { left: 15mm; bottom: 0; width: 10mm; height: 4mm; border-radius: 3mm 3mm 0 0; }
+
+  h1 { text-align: center; font-size: 29pt; font-weight: 700; letter-spacing: 1.5pt; line-height: 1.1; color: #444; }
+  .headline { text-align: center; font-size: 11.5pt; margin-top: 1mm; }
+
+  h2 { display: flex; align-items: center; gap: 3mm; font-size: 11.5pt; font-weight: 600;
+       letter-spacing: 2pt; text-transform: uppercase; margin-bottom: 2.5mm; }
+  h2::after { content: ''; flex: 1; border-top: 1pt solid #8a5a3b; }
+
+  .about { font-family: Lato; font-size: 9.6pt; line-height: 1.45; color: #555; margin: 3mm 0 4mm; }
+  .about h2 { font-family: Poppins; color: #3d3d3d; margin-bottom: 1.5mm; }
+  .about p + p { margin-top: 1.5mm; }
+
+  .columns { display: grid; grid-template-columns: 62mm 1fr; column-gap: 6mm; }
+
+  aside { font-size: 8.2pt; line-height: 1.45; }
+  aside section { margin-bottom: 4.5mm; }
+  .edu { margin-bottom: 2.5mm; }
+  .edu strong { display: block; font-weight: 600; }
+  .contact li { display: flex; gap: 1.8mm; align-items: center; margin-bottom: 1.6mm; }
+  .contact svg { width: 3.4mm; height: 3.4mm; flex: none; fill: none; stroke: #8a5a3b; stroke-width: 2;
+                 stroke-linecap: round; stroke-linejoin: round; }
+  .contact strong { font-weight: 600; }
+  .bullets li { position: relative; padding-left: 3.2mm; margin-bottom: 1mm; }
+  .bullets li::before { content: '•'; position: absolute; left: 0; }
+  .bullets b { font-weight: 600; }
+  .certs { display: flex; gap: 6mm; }
+  .certs strong { display: block; font-weight: 600; }
+
+  main { font-family: 'Open Sans'; }
+  main h2 { font-family: Poppins; margin-left: -4mm; padding-left: 4mm; }
+  .timeline { border-left: 1pt solid #8a5a3b; padding-left: 4mm; }
+  article { position: relative; margin-bottom: 3.6mm; }
+  article::before { content: ''; position: absolute; left: -5.45mm; top: 0.8mm; width: 2.6mm; height: 2.6mm;
+                    border: 1.2pt solid #8a5a3b; border-radius: 50%; background: #fff; }
+  .head { display: flex; align-items: baseline; gap: 2.5mm; }
+  h3 { font-size: 9pt; font-weight: 700; }
+  .note { font-size: 7.3pt; font-style: italic; color: #666; }
+  .when { margin-left: auto; font-size: 7.5pt; font-style: italic; }
+  .company { font-size: 8pt; }
+  article p { font-size: 7.9pt; line-height: 1.48; color: #505050; margin-top: 0.8mm; }
+  article p b { color: #3d3d3d; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <h1>MARCO DI TORO</h1>
+  <div class="headline">Full Stack Developer | TypeScript, React &amp; .NET | 4+ Years of Experience</div>
+
+  <section class="about">
+    <h2>About</h2>
+    <p>Full Stack Developer and Telecommunications Technician in the final year of a Software Engineering degree at Inatel, with over 4 years of software development experience. I work with TypeScript, React/Next.js, Node.js/NestJS, .NET and AWS to build web applications, RESTful APIs and integrations for IoT systems.</p>
+    <p>I apply patterns such as DDD and Clean Architecture to deliver scalable, maintainable systems. I am seeking international career opportunities (EU and worldwide), open to relocation, to contribute to a global engineering team.</p>
+  </section>
+
+  <div class="columns">
+    <aside>
+      <section>
+        <h2>Education</h2>
+        <div class="edu"><strong>B.Sc. in Software Engineering</strong>INATEL<br>01/2021 - 06/2027</div>
+        <div class="edu"><strong>Telecommunications Technician</strong>ETE-FMC<br>01/2018 - 12/2020</div>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <ul class="contact">
+          <li><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg><strong>Santa Rita do Sapucaí, MG, Brazil</strong></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5 9h14M5 15h14M12 3v18"/></svg>Brazilian and Italian (EU) citizen</li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:marcorrditoro@gmail.com"><strong>marcorrditoro@gmail.com</strong></a></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+5535991332571"><strong>+55 35 99133-2571</strong></a></li>
+          <li><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><a href="https://www.marcoditoro.com.br">marcoditoro.com.br</a></li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7v.01M12 17v-6m0 2.5a2 2 0 0 1 4 0V17"/></svg><a href="https://www.linkedin.com/in/marcoditoro/">linkedin.com/in/marcoditoro</a></li>
+          <li><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><a href="https://github.com/Frombull">github.com/Frombull</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul class="bullets">
+          <li><b>Frontend</b> - React, Next.js, TypeScript, JavaScript, Tailwind CSS, Blazor</li>
+          <li><b>Backend</b> - Node.js, NestJS, C#, .NET, ABP Framework, Python</li>
+          <li><b>Data &amp; messaging</b> - PostgreSQL, SQL Server, Prisma, EF Core, RabbitMQ, MQTT</li>
+          <li><b>DevOps &amp; Cloud</b> - AWS, Azure, Terraform, Docker, GitHub Actions</li>
+          <li><b>QA</b> - Unit testing, Cypress, Postman, Selenium, XUnit</li>
+          <li><b>Architecture/Other</b> - DDD, Clean Architecture, MVC, RESTful APIs, Git, Scrum/Kanban</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <ul class="bullets">
+          <li>English (Fluent)</li>
+          <li>Portuguese (Native)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Certificates</h2>
+        <div class="certs">
+          <div><a href="https://www.freecodecamp.org/certification/marcoditoro/foundational-c-sharp-with-microsoft"><strong>Foundational C#</strong></a>Microsoft<br>02/2026</div>
+          <div><strong>Azure AZ-900</strong>Microsoft<br><i>In progress</i></div>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <h2>Work Experience</h2>
+      <div class="timeline">
+        <article>
+          <div class="head"><h3>Full Stack Developer</h3><span class="when">07/2026 - Present</span></div>
+          <div class="company">Soil Tecnologia</div>
+          <p>I develop an IoT platform for remote monitoring and control of center-pivot irrigation systems. I work end to end, from communication with field hardware via MQTT and AWS IoT Core to telemetry processing, APIs and real-time interfaces. Stack includes TypeScript, Next.js, NestJS, PostgreSQL, Prisma, Redis and WebSockets, plus AWS infrastructure with Terraform, Docker and CI/CD with GitHub Actions.</p>
+        </article>
+
+        <article>
+          <div class="head"><h3>Full Stack Developer</h3><span class="note">9 months</span><span class="when">03/2025 - 11/2025</span></div>
+          <div class="company">Wernher von Braun</div>
+          <p>Developed and maintained RESTful backend services with .NET Core, ASP.NET, SQL Server and ABP Framework, applying Domain-Driven Design (DDD) and containerization with Docker. Built user interfaces with Blazor, tested APIs with Postman and implemented automated tests with Selenium. Agile/Scrum environment with weekly code reviews; hands-on experience with AutoMapper, Entity Framework Core and Azure.</p>
+        </article>
+
+        <article>
+          <div class="head"><h3>Freelance Full Stack Developer</h3><span class="when">02/2023 - 07/2026</span></div>
+          <div class="company">Self-employed | Remote</div>
+          <p>Built end-to-end web applications such as Pixelforge and GrooveTree, focusing on scalable architecture and user experience, managing the full software development life cycle (SDLC) with Agile/Scrum practices.</p>
+          <p><b>Stack:</b> Next.js, TypeScript, Prisma, PostgreSQL, Docker, Cypress, Postman, GitHub Actions, domain setup, hosting and email server configuration.</p>
+        </article>
+
+        <article>
+          <div class="head"><h3>Backend Intern</h3><span class="note">10 months</span><span class="when">09/2021 - 06/2022</span></div>
+          <div class="company">WatchGuard Technologies</div>
+          <p>Developed serverless solutions in Python on AWS using Lambda, SNS, SQS, S3 and CloudFront, in an Agile/Scrum environment with an international team. Contributed production-level code and took part in architecture discussions.</p>
+        </article>
+      </div>
+
+      <h2>Projects</h2>
+      <div class="timeline">
+        <article>
+          <div class="head"><h3>Pixelforge</h3><span class="note">Founder and maintainer</span><a class="when" href="https://pixelforge3d.com.br">pixelforge3d.com.br</a></div>
+          <p>Interactive web platform for teaching Computer Graphics, Linear Algebra, multimedia (FFT) and AI concepts, used in the classroom by INATEL professors. Built with Next.js, Three.js, p5.js and WebGL; it is evolving into my undergraduate thesis.</p>
+          <p>Awarded 1st place at FETIN (INATEL's Technology and Innovation Fair).</p>
+        </article>
+
+        <article>
+          <div class="head"><h3>GrooveTree</h3><span class="note">Co-founder and lead developer</span><a class="when" href="https://github.com/Frombull/Groovetree">github.com/Frombull/Groovetree</a></div>
+          <p>Multi-tenant SaaS platform that lets musicians and DJs create custom landing pages, with Spotify integration and event management. Built with Next.js, TypeScript, Prisma ORM and PostgreSQL, with NextAuth authentication and deployed on Vercel.</p>
+        </article>
+
+        <article>
+          <div class="head"><h3>PROJETE VRTL 2020</h3><span class="note">Final-year technical school project (ETE-FMC)</span></div>
+          <p>Production-line quality control, simulated in real time in the Unity engine, with defect detection by a custom-trained convolutional neural network (CNN).</p>
+          <p><b>Stack:</b> Python, Flask, ML, Unity, SQLite.</p>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

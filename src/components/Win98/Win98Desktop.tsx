@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { CV_PDF } from '@/data/site';
 import { GlobeShortcutIcon, PdfShortcutIcon } from './Win98Icons';
 
 interface GridPos {
@@ -35,6 +36,7 @@ const DRAG_THRESHOLD = 4;
 
 const INITIAL_POSITIONS: Record<string, GridPos> = {
   'cv-pdf': { col: 0, row: 0 },
+  'cv-pdf-en': { col: 0, row: 1 },
   language: { col: 1, row: 1 },
   github: { col: 1, row: 2 },
   theme: { col: 1, row: 3 },
@@ -121,8 +123,16 @@ export function Win98Desktop({
   const items: DesktopItem[] = [
     {
       id: 'cv-pdf',
-      label: 'CV_Marco.pdf',
-      href: '/CV_Marco_Di_Toro.pdf',
+      label: 'CV_Marco_PT.pdf',
+      title: isPt ? 'Currículo em Português' : 'Resume in Portuguese',
+      href: CV_PDF.pt,
+      icon: <PdfShortcutIcon className="w-8 h-8" />,
+    },
+    {
+      id: 'cv-pdf-en',
+      label: 'CV_Marco_EN.pdf',
+      title: isPt ? 'Currículo em Inglês' : 'Resume in English',
+      href: CV_PDF.en,
       icon: <PdfShortcutIcon className="w-8 h-8" />,
     },
     {

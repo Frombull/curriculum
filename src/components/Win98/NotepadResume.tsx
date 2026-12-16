@@ -10,6 +10,7 @@ import {
 } from '@/data/resume';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { CV_PDF } from '@/data/site';
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { CodeIcon, SmallFileIcon } from './Win98Icons';
 import { Win98Desktop } from './Win98Desktop';
@@ -270,16 +271,21 @@ export function NotepadResume() {
                   {isPt ? 'Arquivo' : 'File'}
                 </button>
                 {openMenu === 'file' && (
-                  <div className="win98-outset absolute left-0 top-full mt-0.5 w-48 py-1 z-40 shadow-md">
-                    <a
-                      href="/CV_Marco_Di_Toro.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setOpenMenu(null)}
-                      className="block px-3 py-1 hover:bg-[#000080] hover:text-white"
-                    >
-                      {isPt ? 'Abrir CV (PDF)...' : 'Open CV (PDF)...'}
-                    </a>
+                  <div className="win98-outset absolute left-0 top-full mt-0.5 w-60 py-1 z-40 shadow-md">
+                    {cvPdfLinks(isPt).map((cv) => (
+                      <a
+                        key={cv.lang}
+                        href={cv.href}
+                        hrefLang={cv.hrefLang}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpenMenu(null)}
+                        className="block px-3 py-1 hover:bg-[#000080] hover:text-white"
+                      >
+                        {isPt ? 'Abrir CV em ' : 'Open CV in '}
+                        {cv.name} (PDF)...
+                      </a>
+                    ))}
                     <button
                       type="button"
                       onClick={() => {
@@ -473,6 +479,23 @@ export function NotepadResume() {
 
 type TFunc = ReturnType<typeof useTranslations<'HomePage'>>;
 
+// Os dois PDFs do currículo, com o do idioma atual primeiro.
+function cvPdfLinks(isPt: boolean) {
+  const pt = {
+    lang: 'pt',
+    hrefLang: 'pt-BR',
+    href: CV_PDF.pt,
+    name: isPt ? 'Português' : 'Portuguese',
+  };
+  const en = {
+    lang: 'en',
+    hrefLang: 'en',
+    href: CV_PDF.en,
+    name: isPt ? 'Inglês' : 'English',
+  };
+  return isPt ? [pt, en] : [en, pt];
+}
+
 function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
   return (
     <div className="space-y-5">
@@ -591,14 +614,20 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
             >
               🔗 {t('linkedinQRCodeTitle')}
             </a>
-            <a
-              href="/CV_Marco_Di_Toro.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="win98-btn inline-block px-3 py-1.5 text-xs font-bold"
-            >
-              📄 {t('contactSection.downloadButton')} (PDF)
-            </a>
+            <div className="flex flex-wrap justify-center sm:justify-start gap-2">
+              {cvPdfLinks(isPt).map((cv) => (
+                <a
+                  key={cv.lang}
+                  href={cv.href}
+                  hrefLang={cv.hrefLang}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="win98-btn inline-block px-3 py-1.5 text-xs font-bold"
+                >
+                  📄 {t('contactSection.downloadButton')} ({cv.name})
+                </a>
+              ))}
+            </div>
           </div>
           <QrCodeZoom t={t} size={111} />
         </fieldset>
@@ -978,14 +1007,18 @@ function ContactTabView({
           >
             📋 {isPt ? 'Copiar Email' : 'Copy Email'} (marcorrditoro@gmail.com)
           </button>
-          <a
-            href="/CV_Marco_Di_Toro.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="win98-btn px-3 py-1.5 text-xs font-bold"
-          >
-            📄 {t('contactSection.downloadButton')}
-          </a>
+          {cvPdfLinks(isPt).map((cv) => (
+            <a
+              key={cv.lang}
+              href={cv.href}
+              hrefLang={cv.hrefLang}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="win98-btn px-3 py-1.5 text-xs font-bold"
+            >
+              📄 {t('contactSection.downloadButton')} ({cv.name})
+            </a>
+          ))}
         </div>
       </fieldset>
 
