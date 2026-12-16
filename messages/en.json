@@ -19,7 +19,7 @@
       "role": "Full-Stack Developer",
       "company": "Soil Tecnologia | Santa Rita do Sapucaí, MG",
       "duration": "07/2026 - Present",
-      "description": "Developing solutions for the automation and monitoring of center-pivot irrigation systems. I work across the front end and back end with Next.js, NestJS, TypeScript, PostgreSQL and Prisma, including device integration through MQTT and REST APIs. I also work with AWS infrastructure using Terraform and Docker, as well as CI/CD with GitHub Actions in a Scrum team."
+      "description": "I build an IoT platform for monitoring and remotely controlling center-pivot irrigation systems. I work end to end, from communication with field hardware over MQTT and AWS IoT Core to telemetry processing, APIs and real-time interfaces. My stack includes TypeScript, Next.js, NestJS, PostgreSQL, Prisma, Redis and WebSockets, plus AWS infrastructure with Terraform, Docker and CI/CD with GitHub Actions."
     },
     "experience1": {
       "role": "Fullstack developer",
