@@ -493,7 +493,7 @@ function FullCurriculumView({ t, isPt }: { t: TFunc; isPt: boolean }) {
             {t('title')}
           </h1>
           <p className="text-xs sm:text-sm font-bold">{t('subtitle')}</p>
-          <p className="text-xs font-npp">{t('subtitle2')}</p>
+          <p className="text-[13px] font-npp font-bold">{t('subtitle2')}</p>
           <p className="text-xs">{t('citizenship')}</p>
           <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 pt-1 text-xs">
             <a href="mailto:marcorrditoro@gmail.com" className="win98-link">
@@ -694,12 +694,12 @@ function ExperienceList({ t }: { t: TFunc }) {
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <h3 className="font-bold text-sm">{t(`${key}.role`)}</h3>
-                <span className="font-npp text-xs">
+                <span className="font-npp text-[13px] font-bold">
                   [{t(`${key}.duration`)}]
                 </span>
               </div>
               <p className="text-xs font-bold">{t(`${key}.company`)}</p>
-              <p className="text-xs leading-relaxed">{t(`${key}.description`)}</p>
+              <p className="text-[13px] leading-relaxed">{t(`${key}.description`)}</p>
             </div>
           </div>
         </Fragment>
@@ -726,7 +726,7 @@ function ProjectsList({ t, isPt }: { t: TFunc; isPt: boolean }) {
             </div>
             <div className="space-y-1 min-w-0 flex-1">
               <h3 className="font-bold text-sm">{t(`${key}.title`)}</h3>
-              <p className="text-xs leading-relaxed">{t(`${key}.description`)}</p>
+              <p className="text-[13px] leading-relaxed">{t(`${key}.description`)}</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {githubUrl && (
                   <a
@@ -793,7 +793,7 @@ function EducationList({ t }: { t: TFunc }) {
           <div>
             <h3 className="font-bold text-xs sm:text-sm">{t(`${edu}.degree`)}</h3>
             <p className="text-xs">{t(`${edu}.institution`)}</p>
-            <p className="font-npp text-[11px]">{t(`${edu}.period`)}</p>
+            <p className="font-npp text-xs font-bold">{t(`${edu}.period`)}</p>
           </div>
         </Fragment>
       ))}
@@ -833,7 +833,7 @@ function CertificatesList({ t }: { t: TFunc }) {
                   <h3 className="font-bold text-xs sm:text-sm">{t(`${cert}.title`)}</h3>
                 )}
                 <p className="text-xs">{t(`${cert}.issuer`)}</p>
-                <p className="font-npp text-[11px]">{t(`${cert}.date`)}</p>
+                <p className="font-npp text-xs font-bold">{t(`${cert}.date`)}</p>
               </div>
             </div>
           </Fragment>
